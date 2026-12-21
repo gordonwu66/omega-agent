@@ -7,6 +7,36 @@ Meta agent for orchestration, observation, and optimization of AI usage.
 - Product spec: [docs/IDEA.md](docs/IDEA.md)
 - Substrate spec: [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)
 
+## Walkthrough
+
+Omega works as a loop: describe what you want to a meta-agent, let it edit and run
+a workflow, then review the run's evidence and give a verdict. The screenshots
+below follow one pass through that loop on the desktop app.
+
+**Home.** Pick Omega to talk to the meta-agent, or Claude/Codex for a direct chat.
+The sidebar lists threads per folder, with the selected runtime and status.
+
+![Omega home screen with Omega, Claude, and Codex runtime options](apps/web/public/omega-home-screen.png)
+
+**Chat in progress.** The meta-agent reads the workflow's files, edits
+`workflow.js`, and launches a test run — each tool call is shown inline with its
+input and output. Here it changed `engineering-manager` to default to the latest
+Opus model and ran a fake-runtime control-flow check at revision `679e390`.
+
+![Omega chat showing workflow tool calls and a launched run](apps/web/public/omega-chat-in-progress.png)
+
+**Run detail.** Clicking through to the run shows status, revision, duration,
+cost, and tokens, plus the structured result, per-task breakdown, and tabs for
+trace, scores, and events.
+
+![Workflow run detail page with result and task table](apps/web/public/omega-run.png)
+
+**Inbox (Reviews).** Completed runs queue here for a human verdict. Automated
+scores stay hidden until you open them so the review is independent; add a
+summary and mark the run Accept, Mixed, Reject, or Skip.
+
+![Inbox review queue with a pending engineering-manager run](apps/web/public/omega-inbox.png)
+
 ## Run
 
 ```sh
