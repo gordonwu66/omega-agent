@@ -1,0 +1,47 @@
+{
+  "name": "@omega/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Omega desktop shell: Electron wrapper around the static @omega/web export",
+  "main": "main.mjs",
+  "scripts": {
+    "dev": "electron .",
+    "package": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "dev.omega.app",
+    "productName": "Omega",
+    "files": [
+      "main.mjs",
+      "preload.cjs",
+      "assets/icon.png",
+      {
+        "from": "../web/out",
+        "to": "out",
+        "filter": ["**/*"]
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.developer-tools",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": ["nsis"]
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "target": ["AppImage"],
+      "category": "Development"
+    }
+  }
+}

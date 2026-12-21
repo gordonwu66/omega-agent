@@ -1,0 +1,19 @@
+{
+  "name": "missing-field",
+  "input": {
+    "id": "OMG-241",
+    "title": "The fields scorer passes an absent field",
+    "description": "Scoring {} against {} for user.email gives full credit. A requested path must exist on both sides and match to earn credit. Keep partial credit, preserve valid falsy values, and leave other scorers alone."
+  },
+  "expected": {
+    "before": { "missing": 1 },
+    "after": { "missing": 0, "nested": 0, "partial": 0.5, "falsy": 1, "unequal": 0, "exact": 1 },
+    "status": "ready_for_review"
+  },
+  "scorers": [
+    { "type": "exact", "name": "Reproduced original bug", "path": "before.missing" },
+    { "type": "exact", "name": "Fixed reported case", "path": "after.missing" },
+    { "type": "fields", "name": "Other cases", "fields": ["after.nested", "after.partial", "after.falsy", "after.unequal", "after.exact"] },
+    { "type": "exact", "name": "Ready for human review", "path": "status" }
+  ]
+}

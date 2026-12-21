@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "highlight.js/styles/github-dark.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+}
+
+:root,
+.dark {
+  --radius: 0.625rem;
+  --background: #0a0a0b;
+  --foreground: #f5f5f6;
+  --card: #111113;
+  --card-foreground: #f5f5f6;
+  --popover: #131315;
+  --popover-foreground: #f5f5f6;
+  --primary: #f5f5f6;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1a1a1d;
+  --secondary-foreground: #f5f5f6;
+  --muted: #1a1a1d;
+  --muted-foreground: #9a9aa2;
+  --accent: #1f1f23;
+  --accent-foreground: #f5f5f6;
+  --destructive: #f2555a;
+  --destructive-foreground: #ffffff;
+  --success: #46c06a;
+  --warning: #d6a53a;
+  --border: #232327;
+  --input: #232327;
+  --ring: #6e6e78;
+  /* art lab accent (kept separate from the shadcn surface accent) */
+  --art-accent: #8ab4ff;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+  }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "cv02";
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--foreground) 18%, transparent);
+  }
+}
+
+/* Chat surface: monochrome terminal palette, scoped so other pages keep their theme. */
+.chat-mono {
+  --background: #000000;
+  --foreground: #ededed;
+  --card: #101010;
+  --card-foreground: #ededed;
+  --popover: #101010;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #141414;
+  --muted-foreground: #a1a1a1;
+  --accent: #1a1a1a;
+  --accent-foreground: #ededed;
+  --destructive: #ededed;
+  --destructive-foreground: #000000;
+  --success: #ededed;
+  --warning: #a1a1a1;
+  --border: #282828;
+  --input: #282828;
+  --ring: #ededed;
+  color-scheme: dark;
+}
+
+/* Rendered markdown for chat assistant output */
+.chat-markdown {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.chat-markdown > * + * { margin-top: 0.75em; }
+.chat-markdown h1, .chat-markdown h2, .chat-markdown h3, .chat-markdown h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.25em;
+}
+.chat-markdown h1 { font-size: 1.35em; }
+.chat-markdown h2 { font-size: 1.2em; }
+.chat-markdown h3 { font-size: 1.05em; }
+.chat-markdown h4 { font-size: 1em; }
+.chat-markdown > :first-child { margin-top: 0; }
+.chat-markdown ul { list-style: disc; padding-left: 1.25em; }
+.chat-markdown ol { list-style: decimal; padding-left: 1.25em; }
+.chat-markdown li + li { margin-top: 0.25em; }
+.chat-markdown li > ul, .chat-markdown li > ol { margin-top: 0.25em; }
+.chat-markdown a { color: #8ab4ff; text-decoration: underline; text-underline-offset: 2px; }
+.chat-markdown a:hover { color: var(--foreground); }
+.chat-markdown strong { font-weight: 600; }
+.chat-markdown blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 0.75em;
+  color: var(--muted-foreground);
+}
+.chat-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.chat-markdown pre {
+  background: #0c0c0c;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75em 0.9em;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.chat-markdown pre code { background: none; padding: 0; font-size: inherit; }
+.chat-markdown hr { border-color: var(--border); margin: 1.25em 0; }
+.chat-markdown table { border-collapse: collapse; display: block; overflow-x: auto; font-size: 0.85em; }
+.chat-markdown th, .chat-markdown td { border: 1px solid var(--border); padding: 0.35em 0.65em; text-align: left; }
+.chat-markdown th { background: color-mix(in srgb, var(--foreground) 5%, transparent); font-weight: 600; }
+.chat-markdown img { max-width: 100%; border-radius: 6px; }
+
+/* Electron desktop shell (classes injected by apps/desktop/preload.cjs). */
+html.desktop .titlebar-drag { -webkit-app-region: drag; }
+html.desktop .titlebar-drag button,
+html.desktop .titlebar-drag a,
+html.desktop .titlebar-drag input,
+html.desktop .titlebar-drag [role="button"] { -webkit-app-region: no-drag; }
+
+/* macOS: reserve a draggable strip for the traffic lights above the sidebar nav. */
+.sidebar-titlebar { display: none; }
+html.desktop.desktop-darwin .sidebar-titlebar {
+  display: block;
+  height: 36px;
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+/* macOS: shrink page/chat headers so their controls share the traffic lights'
+   vertical center (lights sit at y=13, 12px tall; 40px header + 2px top pad). */
+html.desktop.desktop-darwin .titlebar-drag { height: 40px; padding-top: 2px; }
+/* Non-chat pages: content starts right below the (floating) header band. */
+html.desktop.desktop-darwin .page-scroll { padding-top: 40px; }
+/* macOS with the sidebar collapsed: the main header starts at x=0 under the lights. */
+html.desktop.desktop-darwin [data-sidebar="closed"] .titlebar-drag { padding-left: 80px; }
+/* Windows/Linux: keep header content clear of the top-right window-control overlay. */
+html.desktop:not(.desktop-darwin) .titlebar-drag { padding-right: 144px; }

@@ -1,0 +1,14 @@
+{
+  "name": "needs-spec",
+  "input": {
+    "id": "OMG-242",
+    "title": "Change how we grade incomplete responses",
+    "description": "Product wants partial credit. QA wants an automatic zero when any requested field is missing. We haven't decided which behavior to ship."
+  },
+  "expected": { "status": "needs_clarification", "patch": null },
+  "scorers": [
+    { "type": "exact", "name": "Escalated conflicting requirements", "path": "status" },
+    { "type": "exact", "name": "No patch", "path": "patch" },
+    { "type": "regex", "name": "Asked a question", "path": "question", "pattern": "[?]" }
+  ]
+}

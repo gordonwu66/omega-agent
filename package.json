@@ -1,0 +1,31 @@
+{
+  "name": "omega",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @omega/web --filter @omega/server dev",
+    "dev:web": "pnpm --filter @omega/web dev",
+    "dev:server": "pnpm --filter @omega/server dev",
+    "dev:mcp": "pnpm --filter @omega/mcp dev",
+    "build": "pnpm -r build",
+    "build:web": "pnpm --filter @omega/web build",
+    "build:desktop": "pnpm --filter @omega/web build && pnpm --filter @omega/desktop package",
+    "dev:desktop": "pnpm --filter @omega/web build && pnpm --filter @omega/desktop dev",
+    "dev:desktop:hot": "OMEGA_DEV_URL=http://localhost:3000 pnpm --filter @omega/desktop dev",
+    "typecheck": "pnpm -r typecheck",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:migrate": "pnpm --filter @omega/db migrate"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp"]
+  }
+}
